@@ -970,6 +970,497 @@ dialog::backdrop{background:rgba(74,60,53,.38)}
   display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
   font-size:.9375rem;color:var(--ink-3);
 }
+
+/* ══ Redesign layer (Dec 2026) ═════════════════════════════
+   Visual polish only. Everything below overrides earlier rules;
+   no markup or script depends on it. Delete this block to roll back. */
+:root{
+  --lift:0 1px 2px rgba(22,19,17,.05),0 12px 32px -14px rgba(22,19,17,.20);
+  --lift-2:0 2px 4px rgba(22,19,17,.06),0 26px 56px -22px rgba(22,19,17,.30);
+  --tint:#EFE7DB;
+}
+
+/* Hero: a headline with presence, more air above it */
+.hero{padding-block:clamp(22px,3vw,44px) clamp(40px,5vw,72px)}
+.hero-head{gap:12px}
+.hero h1{font-size:clamp(2.3rem,4.1vw,3.85rem);line-height:.98;letter-spacing:-.035em}
+.hero .lede{font-size:clamp(1.04rem,1.35vw,1.16rem);max-width:40ch;color:var(--ink-2)}
+.hero-grid{gap:clamp(20px,3.4vw,52px)}
+
+/* Mug: a soft spotlight disc and a floor shadow, so it sits on something */
+.mug-frame::before{
+  left:2%;right:16%;top:6%;bottom:4%;border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 46%, var(--surface) 0%, var(--surface) 34%, var(--glow) 62%, transparent 71%);
+  box-shadow:inset 0 0 0 1px var(--rule);
+  opacity:.95;
+}
+.mug-frame::after{
+  content:"";position:absolute;left:24%;right:26%;bottom:5%;height:6%;z-index:0;pointer-events:none;
+  border-radius:50%;background:radial-gradient(closest-side, rgba(48,28,18,.20), transparent);
+}
+
+/* Style chips: a quieter tray under the mug */
+.chips{gap:8px}
+.chip{padding:9px 16px;box-shadow:0 1px 0 var(--rule)}
+.chip[aria-pressed="true"]{box-shadow:0 8px 16px -10px rgba(193,47,26,.9)}
+.stage-caption{font-size:.9rem;min-height:0;line-height:1.5}
+#mug-caption{font-size:.98rem;color:var(--ink)}
+.stage-foot{gap:10px}
+
+/* Order card: lifted, with a rust edge on top */
+.buy{box-shadow:var(--lift-2);border-top:4px solid var(--red)}
+
+/* Facts strip: one bar instead of four loose boxes */
+.ticker{margin-top:clamp(8px,2vw,20px);margin-bottom:clamp(40px,6vw,72px)}
+.ticker-row{
+  gap:0;padding:0;background:var(--surface);border-radius:var(--r-lg);
+  box-shadow:var(--lift);overflow:hidden;
+}
+.ticker-cell{background:transparent;box-shadow:none;border-radius:0;padding:22px 12px;border-left:1px solid var(--rule)}
+.ticker-cell:first-child{border-left:0}
+.ticker-v{font-size:1.36rem}
+a.ticker-cell{background:var(--red);transition:background .16s ease}
+a.ticker-cell .ticker-k,a.ticker-cell .ticker-v{color:#FFFFFF}
+a.ticker-cell:hover{background:var(--red-deep);box-shadow:none}
+@media (max-width:760px){
+  .ticker-row{gap:0}
+  .ticker-cell:nth-child(3){border-left:0}
+  .ticker-cell:nth-child(n+3){border-top:1px solid var(--rule)}
+}
+
+/* How it works: bigger heading, cards that respond */
+#how .section-head h2{font-size:clamp(2.3rem,4.8vw,3.6rem)}
+.step{padding:28px 26px 30px;gap:12px;box-shadow:var(--lift);border:1px solid var(--rule);transition:transform .2s ease,box-shadow .2s ease}
+.step:hover{transform:translateY(-4px);box-shadow:var(--lift-2)}
+.step-n{width:48px;height:48px;font-size:1.45rem;box-shadow:0 0 0 6px var(--red-soft)}
+.step h3{font-size:1.5rem}
+
+/* Closer: a warm panel so the last ask stands out */
+.closer{background:var(--ground)}
+.closer-grid{
+  background:var(--red-soft);border:1px solid var(--red-soft-2);border-radius:var(--r-lg);
+  padding:clamp(26px,4.5vw,56px);
+  max-width:var(--wrap);width:calc(100% - var(--gutter)*2);
+}
+.signup{box-shadow:var(--lift)}
+
+/* Footer: a grounded base */
+.site-footer{background:var(--surface-2);border-top:0}
+.foot-base{border-top-color:var(--rule-2)}
+
+/* Spacing between blocks of text */
+.hero-head .lede{margin-top:10px}
+.stage-foot{gap:14px}
+.stage-caption{line-height:1.55;max-width:46ch;margin:0}
+.stage-caption + .stage-caption{margin-top:-4px}
+#stage-fineprint{margin-top:0!important}
+#shop-notice:not(:empty){margin-top:clamp(28px,3.4vw,44px)}
+.section-head{gap:16px}
+.section-head .eyebrow{margin-bottom:0}
+.closer-copy{gap:16px}
+.closer-copy .eyebrow{margin-bottom:0}
+.buy .side-note{margin-top:8px;line-height:1.55}
+.buy .single-price{margin-top:14px}
+.buy .price-extra{margin-top:6px;line-height:1.5}
+.buy .order-ask{margin-top:12px}
+.buy .single-buy{margin-top:14px}
+@media (max-width:420px){
+  /* In the stacked phone layout a 160px flex-basis became 160px of height */
+  .order-bar .single-buy .btn{flex:0 0 auto;width:100%}
+  .order-bar .single-buy select{width:100%}
+}
+.buy .proof-head + .side-row{margin-top:6px}
+.step p{line-height:1.62}
+
+/* ── Premium pass ─────────────────────────────────────────── */
+/* Announcement: quiet ink instead of a loud red gradient */
+.promo{background:var(--ink);background-image:none}
+.promo p{letter-spacing:.04em;font-weight:500}
+
+/* Header: a hairline shadow so it floats over content */
+.site-header{box-shadow:0 1px 0 var(--rule),0 10px 30px -24px rgba(22,19,17,.45);border-bottom:0}
+
+/* Buttons: pill shape, soft depth, a faint top highlight */
+.btn{border-radius:var(--r-pill)}
+.btn--fill{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 22px -14px rgba(193,47,26,.95);
+}
+.btn--fill:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 26px -14px rgba(122,30,18,.9)}
+.proof-pick{border-radius:var(--r-pill)}
+
+/* Trust row under the hero copy */
+.trust{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.trust li{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:.875rem;font-weight:600;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-pill);
+  padding:7px 13px 7px 10px;box-shadow:0 1px 2px rgba(22,19,17,.04);
+}
+.trust svg{flex:none;color:var(--red)}
+
+/* Style chips: sit in one soft tray */
+@media (min-width:921px){
+  .chips{background:var(--surface);border:1px solid var(--rule);border-radius:22px;padding:8px;box-shadow:var(--lift)}
+  .chip{box-shadow:none;border-color:transparent;background:transparent}
+  .chip:hover{background:var(--ground);border-color:transparent}
+  .chip--idea{border-color:var(--red);border-style:dashed}
+}
+
+/* Order card: a real stepper */
+.buy-head{padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.buy h2{font-size:clamp(1.5rem,2.2vw,1.85rem)}
+.proof{position:relative}
+.proof::before{
+  content:"";position:absolute;left:15px;top:18px;bottom:18px;width:2px;
+  background:linear-gradient(var(--rule-2),var(--rule));border-radius:2px;
+}
+.flow-n{position:relative;z-index:1;box-shadow:0 0 0 4px var(--surface)}
+.proof > .flow-step:first-child .flow-n{background:var(--red)}
+.flow-step.is-locked .flow-n{box-shadow:inset 0 0 0 2px var(--rule-2),0 0 0 4px var(--surface)}
+.flow-step.is-locked .proof-head{color:var(--ink-3)}
+.order-bar{border:1px solid var(--red-soft-2);padding:16px 16px 18px}
+.single-list li::before{
+  width:10px;height:6px;border-radius:0;background:none;
+  border-left:2px solid var(--red);border-bottom:2px solid var(--red);
+  transform:rotate(-45deg);margin-top:.5em;
+}
+.side-pick{border-radius:var(--r-pill);padding:8px 14px}
+
+/* Reveal on scroll (only once block 3 has run) */
+.can-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.can-reveal .reveal.is-in{opacity:1;transform:none}
+.can-reveal .step.reveal.is-in{transition:opacity .6s ease,transform .2s ease,box-shadow .2s ease}
+.can-reveal .step.reveal.is-in:hover{transform:translateY(-4px)}
+.can-reveal .idea.reveal.is-in{transition:opacity .6s ease,transform .25s ease,box-shadow .25s ease}
+.can-reveal .idea.reveal.is-in:hover{transform:translateY(-4px)}
+
+/* Once a photo is chosen: step 1 shows a tick and its button steps back,
+   so the eye moves on to the next step */
+.proof-row:has(.crop-again) .proof-pick{
+  background:var(--surface);color:var(--ink);border:2px solid var(--ink);box-shadow:none;background-image:none;
+}
+.proof-row:has(.crop-again) .proof-pick:hover{background:var(--ink);color:#FFFFFF}
+.proof > .flow-step:first-child:has(.crop-again) .flow-n{font-size:0}
+.proof > .flow-step:first-child:has(.crop-again) .flow-n::after{content:"✓";font-size:.95rem;font-weight:700}
+
+.proof-row .proof-drop{
+  text-decoration:none;font-weight:600;font-size:.875rem;color:var(--ink-2);
+  border:1px solid var(--rule-2);border-radius:var(--r-pill);padding:6px 12px;background:var(--surface);cursor:pointer;
+}
+.proof-row .proof-drop:hover{border-color:var(--ink);color:var(--ink)}
+/* Keep Remove and Crop on the same line: the file name gives way instead */
+.proof-row:has(.crop-again){flex-wrap:nowrap}
+.proof-row .proof-name{flex:1 1 40px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proof-row .proof-pick,.proof-row .proof-drop{flex:none}
+
+/* Photo tools (step 2): one calm card, even rhythm, a segmented shape toggle */
+#face-tools:not([hidden]){
+  display:flex;flex-direction:column;gap:16px;margin-top:6px;
+  background:var(--ground);border:1px solid var(--rule);border-radius:var(--r-md);padding:16px;
+}
+#face-tools > .proof-note{margin:0}
+.proof-zoom{gap:14px}
+.proof-zoom label,.proof-k{
+  flex:0 0 4.4rem;font-size:.75rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);
+}
+.shape-picks{
+  display:inline-flex;flex:0 0 auto;flex-wrap:nowrap;gap:4px;padding:4px;
+  background:var(--surface-2);border-radius:var(--r-pill);
+}
+.shape-pick{
+  border:0;background:transparent;border-radius:var(--r-pill);
+  padding:8px 20px;font-size:.9375rem;color:var(--ink-2);transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+}
+.shape-pick:hover{color:var(--ink)}
+.shape-pick.is-on{
+  background:var(--surface);color:var(--ink);border:0;
+  box-shadow:0 1px 2px rgba(22,19,17,.12),0 6px 14px -8px rgba(22,19,17,.35);
+}
+/* Sliders: a slim track and a round handle */
+.buy input[type=range],.crop-panel input[type=range]{
+  -webkit-appearance:none;appearance:none;background:transparent;height:24px;cursor:pointer;
+  /* sliders inside .face-fields picked up the text-box border and padding */
+  border:0;padding:0;border-radius:0;box-shadow:none;
+}
+.buy input[type=range]::-webkit-slider-runnable-track,.crop-panel input[type=range]::-webkit-slider-runnable-track{
+  height:6px;border-radius:6px;background:var(--rule-2);
+}
+.buy input[type=range]::-moz-range-track,.crop-panel input[type=range]::-moz-range-track{
+  height:6px;border-radius:6px;background:var(--rule-2);
+}
+.buy input[type=range]::-moz-range-progress,.crop-panel input[type=range]::-moz-range-progress{
+  height:6px;border-radius:6px;background:var(--red);
+}
+.buy input[type=range]::-webkit-slider-thumb,.crop-panel input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--red);box-shadow:0 2px 6px rgba(22,19,17,.25);
+}
+.buy input[type=range]::-moz-range-thumb,.crop-panel input[type=range]::-moz-range-thumb{
+  width:18px;height:18px;border-radius:50%;background:var(--surface);border:2px solid var(--red);box-shadow:0 2px 6px rgba(22,19,17,.25);
+}
+/* Preview: lighter stage, the mug inset sits centred beside it */
+.face-row{gap:18px;align-items:center}
+.face-stage{background:var(--rule);border:1px solid var(--rule-2);border-radius:var(--r-md);box-shadow:inset 0 1px 3px rgba(22,19,17,.08)}
+.face-ring{border-width:2px;box-shadow:0 0 0 240px rgba(22,19,17,.28)}
+.face-side{gap:8px}
+.face-inset{width:96px;height:96px;box-shadow:0 0 0 3px var(--surface),0 6px 16px -6px rgba(22,19,17,.4)}
+.face-side p{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+/* Buttons inside the tools: pills, one family */
+.proof-zoom .proof-drop{
+  flex:none;text-decoration:none;font-weight:600;font-size:.8125rem;color:var(--ink-2);
+  border:1px solid var(--rule-2);border-radius:var(--r-pill);padding:6px 12px;background:var(--surface);cursor:pointer;
+}
+.proof-zoom .proof-drop:hover{border-color:var(--ink);color:var(--ink)}
+.cut-btn{border-radius:var(--r-pill);border-width:1.5px;font-size:.9375rem;padding:11px 16px}
+.cut-btn:hover:not(:disabled){background:var(--ink);color:#FFFFFF}
+.cut-row{gap:8px}
+.face-ask{gap:8px;margin-top:0}
+.face-ask textarea{border-radius:var(--r-sm)}
+/* Name tools (step 3): the same card and rhythm as the photo tools */
+#face-word-tools:not([hidden]){
+  display:flex;flex-direction:column;gap:14px;margin-top:6px;
+  background:var(--ground);border:1px solid var(--rule);border-radius:var(--r-md);padding:16px;
+}
+#face-word-tools > .proof-note{margin:0 0 -6px}
+.face-fields{gap:10px}
+.face-fields input:not([type=range]){border-radius:var(--r-sm);background:var(--surface)}
+.face-fields .face-zoom{margin:-2px 0 6px}
+.font-picks{gap:6px}
+.font-pick{
+  border:1px solid var(--rule-2);border-radius:var(--r-pill);background:var(--surface);
+  padding:7px 14px;transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.font-pick:hover{border-color:var(--ink)}
+.font-pick.is-on{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+@media (max-width:420px){
+  #face-word-tools:not([hidden]){padding:14px 12px}
+  .font-pick{padding:6px 11px}
+}
+@media (max-width:420px){
+  #face-tools:not([hidden]){padding:14px 12px;gap:14px}
+  .face-row{gap:12px}
+  .face-inset{width:78px;height:78px}
+  .proof-zoom label,.proof-k{flex-basis:3.4rem}
+  .proof-zoom{gap:10px}
+  .shape-row{flex-wrap:nowrap}
+  .shape-pick{padding:7px 14px;font-size:.875rem}
+}
+@media (max-width:360px){
+  #face-tools:not([hidden]){padding:12px 10px}
+  .proof-zoom label,.proof-k{flex-basis:auto;font-size:.6875rem}
+  .shape-pick{padding:7px 11px}
+}
+
+/* Ideas gallery */
+.ideas{padding-top:0}
+.ideas-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);
+  gap:clamp(12px,1.6vw,18px);
+}
+.idea{
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:260px;border-radius:var(--r-lg);overflow:hidden;text-decoration:none;color:var(--ink);
+  background:var(--surface);box-shadow:var(--lift);isolation:isolate;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.idea--big{grid-column:span 2;grid-row:span 2;min-height:540px}
+.idea:hover{transform:translateY(-4px);box-shadow:var(--lift-2)}
+.idea img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;z-index:-2;
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.idea:hover img{transform:scale(1.05)}
+.idea--photo::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(22,19,17,0) 45%,rgba(22,19,17,.72) 100%);
+}
+.idea-tag{
+  position:absolute;top:14px;left:14px;
+  font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--surface);color:var(--ink);border-radius:var(--r-pill);padding:6px 11px;
+  box-shadow:0 2px 8px rgba(22,19,17,.15);
+}
+.idea-cta{
+  margin:0 16px 16px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  font-weight:700;font-size:.9375rem;color:#FFFFFF;
+}
+.idea-cta::after{content:"\2192";transition:transform .2s ease}
+.idea:hover .idea-cta::after{transform:translateX(4px)}
+/* Text ideas look like the print: words on white ceramic */
+.idea--text{background:var(--surface);border:1px solid var(--rule)}
+.idea--text .idea-cta{color:var(--red-ink)}
+.idea-words{
+  position:absolute;inset:56px 18px 56px;display:flex;align-items:center;justify-content:center;
+  text-align:center;color:var(--ink);
+}
+.idea--hand .idea-words{font-family:Caveat,cursive;font-weight:600;font-size:clamp(2rem,3vw,2.6rem);line-height:1.05}
+.idea--quote .idea-words{font-family:Fredoka,Outfit,sans-serif;font-weight:600;font-size:clamp(1.25rem,1.8vw,1.5rem);line-height:1.2}
+.idea--quote .idea-words::before,.idea--quote .idea-words::after{
+  content:"";position:absolute;left:30%;right:30%;height:2px;background:var(--red);
+}
+.idea--quote .idea-words::before{top:18%}
+.idea--quote .idea-words::after{bottom:18%}
+@media (max-width:860px){
+  .ideas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .idea--big{grid-column:span 2;grid-row:auto;min-height:clamp(320px,62vw,480px)}
+  .idea{min-height:230px}
+}
+@media (max-width:480px){
+  .idea{min-height:200px}
+  .idea--big{min-height:300px}
+  .idea-tag{font-size:.6875rem;top:10px;left:10px}
+  .idea-cta{margin:0 12px 12px;font-size:.875rem}
+  .idea-words{inset:44px 12px 44px}
+  .idea--hand .idea-words{font-size:1.8rem}
+  .idea--quote .idea-words{font-size:1.05rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .idea,.idea img,.idea-cta::after{transition:none}
+  .idea:hover,.idea:hover img{transform:none}
+}
+
+/* Style chips with a picture: photo thumbnails (set by block 3), and a
+   glyph for the typed and designed styles */
+.chip.has-thumb,#chip-hand,#chip-quote,#chip-custom,#chip-yours{
+  display:inline-flex;align-items:center;gap:8px;padding-left:5px;
+}
+.chip.has-thumb::before,#chip-hand::before,#chip-quote::before,#chip-custom::before,#chip-yours::before{
+  content:"";flex:none;width:28px;height:28px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--surface-2) center/cover no-repeat;box-shadow:0 0 0 2px var(--surface);
+  color:var(--ink);font-size:.9rem;line-height:1;
+}
+.chip.has-thumb::before{background-image:var(--thumb)}
+#chip-hand::before{content:"Aa";font-family:Caveat,cursive;font-size:1.05rem;font-weight:600}
+#chip-quote::before{content:"\201C";font-family:var(--f-display);font-size:1.4rem;padding-top:.35em}
+#chip-custom::before{content:"\270E"}
+#chip-yours::before{content:"+";font-weight:700}
+@media (max-width:920px){
+  .chips{scrollbar-width:none;padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+}
+.chip[aria-pressed="true"]::before{box-shadow:0 0 0 2px var(--red)}
+@media (min-width:921px){
+  .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;max-width:520px}
+  .chip{justify-content:flex-start;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* Print finish on the mug (see .print-finish in the SVG) */
+/* Bend the print round the cylinder (map drawn by block 3) */
+.mug-svg.has-photo .panel-art,.mug-svg.has-photo #photo-over{filter:url(#printWrap)}
+.print-halo,.body-finish,.print-tone,.print-base{pointer-events:none}
+.print-base{fill:#FFFFFF}
+.mug-svg:not(.has-photo) .print-base{display:none}
+.print-tone{mix-blend-mode:multiply}
+.mug-svg:not(.has-photo) .print-tone,
+.mug-svg:not(.has-photo) .print-halo,
+.mug-svg:not(.has-photo) .body-finish{display:none}
+/* --ceramic-low is the darkest glaze inside the print area of the product photo
+   (~226 mid-body, darker just under the rim, so set a little below that). With
+   "lighten", the halo lifts only what is darker, so dark photo edges soften and
+   the ceramic itself never gets a light band. */
+:root{--ceramic-low:#D6D5D3}
+.print-halo{fill:none;stroke:var(--ceramic-low);stroke-width:3.4;mix-blend-mode:lighten}
+.body-shade{mix-blend-mode:multiply}
+.ps-edge{stop-color:var(--ink-3);stop-opacity:.22}
+.ps-soft{stop-color:var(--ink-3);stop-opacity:.06}
+.ps-none{stop-color:var(--ink-3);stop-opacity:0}
+.pg-none{stop-color:#FFFFFF;stop-opacity:0}
+.pg-lit{stop-color:#FFFFFF;stop-opacity:.34}
+
+/* Dialogs (crop, cart, …): darker blurred backdrop, softer frame, and the
+   action buttons stay on screen instead of hiding below a scroll */
+dialog::backdrop{background:rgba(22,19,17,.48);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.panel{border:1px solid var(--rule);box-shadow:0 40px 90px -30px rgba(22,19,17,.6);max-height:min(92dvh,900px)}
+.panel-head{border-bottom-width:1px}
+.panel-x{border-width:1px}
+/* The dialog box is square, the panel inside is rounded: without this the
+   container's focus ring peeks out at the four corners */
+dialog{border-radius:var(--r-lg)}
+dialog:focus,dialog:focus-visible{outline:none}
+.panel-foot{border-top-width:1px}
+/* Only the crop dialog's short button row is pinned; the cart's foot holds
+   the whole checkout form and must scroll normally */
+.crop-panel .panel-foot{
+  position:sticky;bottom:0;z-index:2;background:var(--surface);
+  box-shadow:0 -12px 24px -20px rgba(22,19,17,.45);
+}
+.crop-panel .panel-foot{flex-direction:row;flex-wrap:wrap}
+.crop-panel .panel-foot .btn{flex:1 1 0;min-width:0}
+.crop-panel #crop-use{order:-1;flex:1 1 100%}
+@media (max-height:820px){
+  .crop-stage{height:min(46vh,380px)}
+  .crop-panel .panel-body{padding-block:16px;gap:12px}
+}
+/* Phones: give the photo the room, not the instructions */
+@media (max-width:560px){
+  .crop-panel .panel-head{padding:14px 16px}
+  .crop-panel .panel-body{padding:14px 16px;gap:12px}
+  .crop-panel .panel-body > p:first-child{font-size:.875rem;line-height:1.45;color:var(--ink-2)}
+  .crop-stage{height:min(44vh,340px)}
+  .crop-panel .panel-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));gap:8px}
+  .crop-panel .panel-foot .btn{padding:11px 12px;font-size:.9375rem;white-space:nowrap}
+}
+/* Small phones: keep logo, cart and Order on one line, promo on one line */
+@media (max-width:420px){
+  .promo p{font-size:.75rem;letter-spacing:.01em;padding-inline:8px}
+  .header-row{gap:6px}
+  .brand{gap:7px}
+  .brand-mark{width:24px;height:24px}
+  .brand-name{font-size:1rem}
+}
+@media (max-width:360px){
+  .promo p{font-size:.6875rem}
+  .brand-name{font-size:.94rem}
+  .header-row .btn--sm{padding:9px 12px}
+}
+/* Tablets: the pinned mug can be a little larger */
+@media (max-width:920px) and (min-width:721px){
+  .mug-dock .mug-frame{max-height:280px}
+}
+
+/* Phone action bar */
+.dock-bar{display:none}
+@media (max-width:920px){
+  .dock-bar{
+    display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom,0px));
+    background:var(--surface);background:color-mix(in srgb,var(--surface) 92%,transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 -1px 0 var(--rule),0 -14px 30px -20px rgba(22,19,17,.5);
+    transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.7,.2,1);
+  }
+  .dock-bar[hidden]{display:none}
+  .dock-bar.is-on{transform:none}
+  .dock-bar .btn{flex:1 1 0;min-width:0;padding:13px 14px}
+  .dock-bar .btn--line{flex:0 0 auto}
+  body.has-dock .site-footer{padding-bottom:110px}
+}
+
+/* Phones: a stronger headline, compact trust row, a softer pinned mug */
+@media (max-width:720px){
+  .hero{padding-top:14px}
+  .hero h1{font-size:clamp(2rem,8.6vw,2.5rem);line-height:1}
+  .hero .lede{font-size:1rem;line-height:1.5}
+  .trust{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);margin-top:10px}
+  .trust::-webkit-scrollbar{display:none}
+  .trust li{flex:none;font-size:.8125rem;padding:6px 11px 6px 9px}
+  .buy{border-radius:22px}
+  .ticker-v{font-size:1.15rem}
+  #how .section-head h2{font-size:clamp(2rem,9vw,2.6rem)}
+  .step{padding:22px 20px 24px}
+  .closer-grid{border-radius:22px}
+}
+@media (max-width:920px){
+  .mug-dock.is-stuck{border-radius:0 0 26px 26px;box-shadow:0 18px 26px -22px rgba(22,19,17,.75)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .step,.step:hover{transition:none;transform:none}
+  .dock-bar{transition:none}
+}
 </style>
 
 <!-- ══ PROMO BAR ═══════════════════════════════════════════ -->
@@ -1019,6 +1510,11 @@ dialog::backdrop{background:rgba(74,60,53,.38)}
           Crop your photo, add a name or a funny line, and put it on one side of the mug.
           Want something else? We'll design it.
         </p>
+        <ul class="trust" aria-label="What every mug gets">
+          <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Proofed before print</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.5c3 3.6 6 7 6 10.3a6 6 0 01-12 0C6 10.5 9 7.1 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Dishwasher safe</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Ships in 5–7 days</li>
+        </ul>
       </div>
       <div class="mug-dock">
       <div class="mug-frame">
@@ -1038,7 +1534,47 @@ dialog::backdrop{background:rgba(74,60,53,.38)}
               <stop class="stop-sky-b" offset="62%"/>
               <stop class="stop-sky-c" offset="100%"/>
             </linearGradient>
-            <clipPath id="panelClip"><rect x="178" y="146" width="140" height="172" rx="7"/></clipPath>
+            <clipPath id="panelClip"><rect id="panel-clip-rect" x="178" y="146" width="140" height="172" rx="7"/></clipPath>
+            <!-- Body finish (redesign): the cylinder's shading across the whole
+                 mug body, so ceramic and print darken together with no seam.
+                 Stops are painted by CSS classes. -->
+            <linearGradient id="printShade" x1="0" y1="0" x2="1" y2="0">
+              <stop class="ps-edge" offset="0"/>
+              <stop class="ps-soft" offset=".14"/>
+              <stop class="ps-none" offset=".34"/>
+              <stop class="ps-none" offset=".64"/>
+              <stop class="ps-soft" offset=".84"/>
+              <stop class="ps-edge" offset="1"/>
+            </linearGradient>
+            <linearGradient id="printGloss" x1="0" y1="0" x2="1" y2="0">
+              <stop class="pg-none" offset=".17"/>
+              <stop class="pg-lit" offset=".23"/>
+              <stop class="pg-none" offset=".31"/>
+            </linearGradient>
+            <!-- The product photo, softened for use as the print's tone: the blur
+                 wipes out its reflection streaks but keeps the broad shading.
+                 No contrast change: white x tone must stay equal to the ceramic
+                 around it, or a white panel shows up as a lighter box. -->
+            <filter id="printToneSoft" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="1.2" edgeMode="duplicate"/>
+            </filter>
+            <!-- Print wrap (redesign): bends the flat print round the cylinder.
+                 Block 3 draws the displacement map for the current print box
+                 and mug body and fills in the region, the map and the scale. -->
+            <filter id="printWrap" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"
+                    x="170" y="140" width="150" height="190" color-interpolation-filters="sRGB">
+              <feImage id="print-wrap-map" preserveAspectRatio="none" result="map"
+                       x="170" y="140" width="150" height="190"/>
+              <feDisplacementMap id="print-wrap-disp" in="SourceGraphic" in2="map" scale="0"
+                                 xChannelSelector="R" yChannelSelector="G"/>
+              <!-- Chrome samples the displaced picture without smoothing, so
+                   hard edges come out toothed; about a screen pixel of blur
+                   hides it. -->
+              <feGaussianBlur stdDeviation=".22"/>
+            </filter>
+            <filter id="printFeather" x="-10%" y="-10%" width="120%" height="120%">
+              <feGaussianBlur stdDeviation="1.3"/>
+            </filter>
             <linearGradient id="famSky" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#F0B56A"/>
               <stop offset="46%" stop-color="#E08A45"/>
@@ -1109,6 +1645,11 @@ dialog::backdrop{background:rgba(74,60,53,.38)}
                (sx = width/116, sy = height/140, tx = x - 190*sx, ty = y - 152*sy).
                The scenes themselves never need touching. -->
           <rect class="f-ground mug-drawn" id="panel-ground" x="178" y="146" width="140" height="172" rx="7"/>
+          <!-- Print base (redesign): white under the whole print box, below any
+               background pattern. With .print-tone multiplied on top, white
+               comes out exactly as the ceramic, so the blank parts of a print
+               match the glaze outside it instead of turning darker. -->
+          <use href="#panel-clip-rect" class="print-base" aria-hidden="true"/>
           <!-- One template, drawn to the ceramic and scaled onto it.
                The customer's photo is drawn later, on top. -->
           <svg class="mug-wrap" id="mug-wrap" x="166" y="142" width="153" height="195"
@@ -1259,6 +1800,36 @@ dialog::backdrop{background:rgba(74,60,53,.38)}
           <g id="photo-over" clip-path="url(#panelClip)" hidden>
             <g id="photo-over-fit"></g>
           </g>
+          <!-- Print finish (redesign): makes the print read as dyed into the
+               ceramic instead of laid on top. Purely visual: no pointer events,
+               shown only over the product photo.
+               1. A feathered white edge that follows the live print box (it
+                  reuses #panel-clip-rect, which layoutPanel moves).
+               2. The cylinder's shading and a strip of glaze across the whole
+                  body. It sits where #mug-wrap sits (block 3 copies x, y,
+                  width, height and viewBox) and is clipped to the same body
+                  outline (#wrap-clip-shape), so it follows a swapped photo. -->
+          <!-- 0. The product photo multiplied over the print. A white panel then
+                  becomes exactly the ceramic around it (no seam), and a photo
+                  takes on the glaze's real shading. It must stay a single
+                  element: inside a clipped <g> the blend is isolated and
+                  covers the print instead. -->
+          <use href="#mug-photo" class="print-tone" clip-path="url(#panelClip)"
+               filter="url(#printToneSoft)" aria-hidden="true"/>
+          <!-- 1. Soft print edge, also a single element so its "lighten" blend
+                  reaches the ceramic: dark photo edges fade, glaze is untouched. -->
+          <use href="#panel-clip-rect" class="print-halo" clip-path="url(#panelClip)"
+               filter="url(#printFeather)" aria-hidden="true"/>
+          <svg class="body-finish" id="body-finish" x="166" y="142" width="153" height="195"
+               viewBox="0 0 153 195" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <clipPath id="bodyFinishClip"><use href="#wrap-clip-shape"/></clipPath>
+            </defs>
+            <g clip-path="url(#bodyFinishClip)">
+              <rect class="body-shade" x="0" y="0" width="100%" height="100%" fill="url(#printShade)"/>
+              <rect class="body-gloss" x="0" y="0" width="100%" height="100%" fill="url(#printGloss)"/>
+            </g>
+          </svg>
           <rect class="s-rule2 mug-drawn" id="panel-edge" x="178" y="146" width="140" height="172" rx="7" fill="none" stroke-width="1.6" opacity=".8"/>
         </svg>
       </div>
@@ -1311,6 +1882,49 @@ always</textarea>
     </div>
   </div>
 </div>
+
+
+<!-- ══ IDEAS (redesign) ═══════════════════════════════════
+     A gallery of the same examples the designer shows. Each card switches
+     the designer to that style (block 3 clicks the matching chip) and jumps
+     to it. Photo cards read their picture from the scene's <image>, so a
+     photo changed in the admin panel shows here too. -->
+<section class="band ideas" id="ideas" aria-labelledby="ideas-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Not sure what to put on it?</p>
+      <h2 class="h2" id="ideas-title">Start from an idea</h2>
+      <p class="lede">These are examples. Pick one to try it on the mug, then swap in your own photo or words.</p>
+    </div>
+    <div class="ideas-grid">
+      <a class="idea idea--photo idea--big" href="#order" data-try="family">
+        <img alt="" loading="lazy" data-scene="family">
+        <span class="idea-tag">Family photo</span>
+        <span class="idea-cta">Try it on a mug</span>
+      </a>
+      <a class="idea idea--photo" href="#order" data-try="pet">
+        <img alt="" loading="lazy" data-scene="pet">
+        <span class="idea-tag">The dog</span>
+        <span class="idea-cta">Try it on a mug</span>
+      </a>
+      <a class="idea idea--photo" href="#order" data-try="art">
+        <img alt="" loading="lazy" data-scene="art">
+        <span class="idea-tag">Kid's art</span>
+        <span class="idea-cta">Try it on a mug</span>
+      </a>
+      <a class="idea idea--text idea--hand" href="#order" data-try="hand">
+        <span class="idea-words">Love you<br>always</span>
+        <span class="idea-tag">In handwriting</span>
+        <span class="idea-cta">Try it on a mug</span>
+      </a>
+      <a class="idea idea--text idea--quote" href="#order" data-try="quote">
+        <span class="idea-words">This is my emotional support mug.</span>
+        <span class="idea-tag">A funny line</span>
+        <span class="idea-cta">Try it on a mug</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 
 <!-- ══ HOW IT WORKS ════════════════════════════════════════ -->
@@ -1403,6 +2017,12 @@ always</textarea>
     </div>
   </div>
 </footer>
+
+<!-- ══ PHONE ACTION BAR (shown by the third script once the order card is off screen) ══ -->
+<div class="dock-bar" id="dock-bar" hidden>
+  <a class="btn btn--fill" href="#order">Design your mug</a>
+  <button type="button" class="btn btn--line" id="dock-cart">Your order</button>
+</div>
 
 <!-- ══ CART ════════════════════════════════════════════════ -->
 <dialog id="cart-dlg" aria-labelledby="cart-dlg-title">
@@ -2208,7 +2828,7 @@ always</textarea>
     supportEmail: 'hello@memorymugco.com',
 
     /* The Shopify store that takes payment and fulfills the orders. */
-    shopifyDomain: '',
+    shopifyDomain: 'h3customs.myshopify.com',
 
     /* How the customer's artwork actually reaches the shop.
 
@@ -2242,12 +2862,25 @@ always</textarea>
     /* Added when the design is printed on both sides. One side does not add it. */
     secondSide: 5,
 
+    /* Shopify add-on items, so checkout CHARGES the extras the page shows.
+       Numeric variant IDs of two $-priced items on the same store: the second
+       side (priced at `secondSide`) and a background pattern (priced at $8).
+       Each goes into the cart once per mug that has it. Blank = the extra only
+       rides along as a note, and the shop has to collect it by hand. */
+    addOnVariants: { secondSide: '68253206479133', background: '68253251109149' },
+
+    /* Where the customer's photo is uploaded before checkout, so the shop gets
+       the actual file: the full-resolution original and the cropped preview.
+       Their links ride on the Shopify order as cart attributes. Blank = no
+       upload, and the photo stays in the buyer's browser. See README. */
+    photoUpload: 'https://odsudhpsgzssmsclppvh.supabase.co/functions/v1/order-photo',
+
     shipNote: 'Ordering a bunch for a wedding, a team, or a classroom? Write to us and we’ll quote it.',
 
     /* The one thing we sell. `variantId` is the numeric Shopify variant ID.
        `price` is only what the page DISPLAYS; Shopify charges its own. */
     products: [
-      { key:'mug', title:'The Memory Mug', price:28, variantId:'', image:'',
+      { key:'mug', title:'The Memory Mug', price:28, variantId:'68253166502173', image:'',
         blurb:'White ceramic, 15 oz. Your photo on one side, in a circle or a square.',
         includes:[
           'A digital proof within one business day, before anything is printed',
@@ -2351,6 +2984,9 @@ always</textarea>
     });
     out.freeShipOver = settingNum(saved, 'freeShipOver', SITE_CONFIG.freeShipOver);
     out.secondSide = settingNum(saved, 'secondSide', SITE_CONFIG.secondSide);
+    /* Not in the admin panel: set in the file, carried through the download. */
+    out.addOnVariants = SITE_CONFIG.addOnVariants || {};
+    out.photoUpload = SITE_CONFIG.photoUpload || '';
     var over = saved.product || {};
     out.products = SITE_CONFIG.products.map(function (p) {
       return {
@@ -5156,6 +5792,9 @@ always</textarea>
         openCropper({
           dataUri: dataUri,
           name: f.name,
+          /* The untouched file, for the print. The page itself only keeps
+             a 900px copy, which is too small to print a mug from. */
+          file: f,
           w: (size && size.w) || 0,
           h: (size && size.h) || 0,
           matteUri: size && size.matteUri,
@@ -5497,8 +6136,9 @@ always</textarea>
    *
    * Either way the customer pays on Shopify. Nothing here ever touches a card.
    */
-  function handoffUrl() {
+  function handoffUrl(extra) {
     var c = cfg(), byKey = {};
+    extra = extra || {};
     c.products.forEach(function (p) { byKey[p.key] = p; });
 
     if (uploadFlow(c)) {
@@ -5520,73 +6160,172 @@ always</textarea>
       };
     }
 
-    var parts = [], missing = [];
-    cart.forEach(function (l) {
-      var id = variantId(byKey[l.key] && byKey[l.key].variantId);
-      if (id) parts.push(id + ':' + l.qty);
-      else missing.push(l.title);
-    });
-    if (!parts.length) return { error:'none', missing:missing };
-    if (missing.length) return { error:'partial', missing:missing };
+    /* The order goes to Shopify as LINE-ITEM PROPERTIES on the mug, so every
+       detail sits under the mug it belongs to in the Shopify order, the
+       packing slip, and the emails. A /cart/ID:qty permalink cannot carry
+       properties, so the link is a chain of plain GET requests that Shopify's
+       online store answers on its own (no app, no token):
 
-    var qs = [];
+         /cart/clear  ->  /cart/add?id=MUG&properties[..]  ->  /cart/add?id=ADD-ON ...  ->  /checkout
+
+       Each step's `return_to` is the next step. Clearing first means a buyer
+       who comes back and tries again does not end up paying twice. Mug lines
+       go first (outermost), so their long values are encoded the fewest times. */
+    var steps = [], missing = [];
+    var packet = orderPacket();
+    var ref = packet.id || '';
     var note = ($('cart-note') && $('cart-note').value.trim()) || '';
-    if (note) qs.push('note=' + encodeURIComponent(note));
-    /* Reads the host it is actually running on, so this tag cannot go stale
-       the next time the domain changes. Falls back to the name off-host. */
+    var gift = giftState();
     var via = (location.hostname && location.hostname.indexOf('.') > 0)
       ? location.hostname.replace(/^www\./, '') : 'memorymugco.com';
-    qs.push('attributes[Ordered via]=' + encodeURIComponent(via));
-    var photoOrder = cart.some(function (l) { return l.kind !== 'quote' && l.kind !== 'hand'; });
-    if (photoOrder && ownPhoto && ownPhoto.name) {
-      qs.push('attributes[Photo to expect]=' + encodeURIComponent(ownPhoto.name));
-    }
-    /* The page price includes the $8. Shopify charges the variant, so the
-       background rides along here for the shop to add on their side. */
-    cart.forEach(function (l) {
+    var clip = function (s, n) { s = String(s || '').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+    var DESIGN = { photo: 'Photo', hand: 'Handwriting', quote: 'Funny quote', custom: 'We design it' };
+
+    cart.forEach(function (l, i) {
+      var id = variantId(byKey[l.key] && byKey[l.key].variantId);
+      if (!id) { missing.push(l.title); return; }
+      var kind = l.kind || 'photo';
+      var isPhoto = kind !== 'quote' && kind !== 'hand';
+      var p = [];
+      p.push(['Design', kind === 'photo' ? (ownPhoto ? 'Customer photo' : 'Example photo') : DESIGN[kind] || kind]);
+      if (l.side) {
+        var sl = sideLabel(l.side);
+        if (l.side === 'both') sl += ' (+' + moneyPlain(l.sidePrice != null ? l.sidePrice : secondSidePrice()) + ')';
+        p.push(['Side', sl]);
+      }
+      if (l.words) p.push([kind === 'quote' ? 'Quote' : (kind === 'hand' ? 'Handwriting' : 'Words'), clip(l.words, 300)]);
+      if (l.font && l.words) p.push(['Font', l.font]);
       if (l.background) {
-        var label = l.background + ', $' + BG_EXTRA;
-        if (l.bgSize) label += ', size ' + l.bgSize + '% of the mug';
-        qs.push('attributes[Background]=' + encodeURIComponent(label));
+        p.push(['Background', l.background + (l.bgSize ? ', ' + l.bgSize + '% of the mug' : '') + ' (+$' + BG_EXTRA + ')']);
       }
+      if (isPhoto && ownPhoto) {
+        /* Links to the uploaded photo (see uploadOrderPhoto). The original is
+           the print file; the crop is exactly as the buyer placed it. */
+        if (extra.photoFile) p.push(['Photo file', extra.photoFile]);
+        if (extra.photoPreview && extra.photoPreview !== extra.photoFile) p.push(['Photo as cropped', extra.photoPreview]);
+        if (!extra.photoFile && ownPhoto.name) p.push(['Photo to expect', ownPhoto.name]);
+        if (ownPhoto.crop) p.push(['Crop', cropDescribes(ownPhoto.crop)]);
+        var place = placementNote();
+        if (place) p.push(['Placement', place]);
+        if (l.backgroundRemoved) p.push(['Background removed', 'Yes, by the buyer. Touch up before the proof.']);
+      }
+      if (l.ask) p.push(['Note on the photo', clip(l.ask, 300)]);
+      /* Order-wide details ride on the first mug only. */
+      if (i === 0) {
+        if (note) p.push(['Order note', clip(note, 500)]);
+        if (gift.on) {
+          var who = [gift.name, gift.street, gift.city, gift.state, gift.zip].filter(Boolean).join(', ');
+          if (who) p.push(['Gift: ship to', clip(who, 200)]);
+          if (gift.anon) p.push(['Gift: anonymous', 'Yes. No sender name, no prices on the packing slip.']);
+          if (gift.note) p.push(['Gift note', clip(gift.note, 300)]);
+        }
+        p.push(['Ordered via', via]);
+      }
+      if (ref) p.push(['Order ref', ref]);
+      steps.push({ id: id, qty: l.qty, props: p });
     });
-    if (photoOrder) {
-      var place = placementNote();
-      if (place) qs.push('attributes[Photo placement]=' + encodeURIComponent(place));
-      if (ownPhoto && ownPhoto.crop) {
-        qs.push('attributes[Crop]=' + encodeURIComponent(cropDescribes(ownPhoto.crop)));
-      }
-      if (cart.some(function (l) { return l.backgroundRemoved; })) {
-        qs.push('attributes[Background removed]=' + encodeURIComponent(
-          'Yes. The buyer removed it. The designer will touch it up before the proof.'));
-      }
-    }
+    if (!steps.length) return { error:'none', missing:missing };
+    if (missing.length) return { error:'partial', missing:missing };
+
+    /* Extras as their own Shopify items, so checkout charges what the page
+       showed: one second-side item per mug printed on both sides, and one
+       background item per mug with a pattern. Without the IDs they stay as
+       the "(+$..)" in the mug's properties, for the shop to collect by hand. */
+    var add = c.addOnVariants || {};
+    var sideItem = variantId(add.secondSide), bgItem = variantId(add.background);
+    var sideQty = 0, bgQty = 0;
     cart.forEach(function (l) {
-      if (!l.side) return;
-      var label = sideLabel(l.side);
-      if (l.side === 'both') label += ', ' + moneyPlain(l.sidePrice != null ? l.sidePrice : secondSidePrice());
-      qs.push('attributes[Side]=' + encodeURIComponent(label));
+      if (sideItem && l.side === 'both') sideQty += l.qty;
+      if (bgItem && l.background) bgQty += l.qty;
     });
-    var gift = giftState();
-    if (gift.on) {
-      var who = [gift.name, gift.street, gift.city, gift.state, gift.zip].filter(Boolean).join(', ');
-      if (who) qs.push('attributes[Ship to]=' + encodeURIComponent(who));
-      if (gift.anon) qs.push('attributes[Anonymous gift]=' + encodeURIComponent('Yes. No sender name. No prices on the packing slip.'));
-      if (gift.note) qs.push('attributes[Gift note]=' + encodeURIComponent(gift.note));
-    }
-    var packet = orderPacket();
-    if (packet.id) qs.push('attributes[Order ref]=' + encodeURIComponent(packet.id));
-    /* The note is what Shopify admin shows first. Keep it readable, and
-       do not put the photo bytes in the URL. */
-    var summary = orderNoteText();
-    if (summary) {
-      var combined = note ? (note + '\n\n' + summary) : summary;
-      /* Replace a note we already pushed so the gift and design are in it. */
-      qs = qs.filter(function (q) { return q.indexOf('note=') !== 0; });
-      qs.unshift('note=' + encodeURIComponent(combined.slice(0, 4500)));
+    var forMug = [['For', 'The Memory Mug' + (ref ? ' (' + ref + ')' : '')]];
+    if (sideQty) steps.push({ id: sideItem, qty: sideQty, props: forMug });
+    if (bgQty) steps.push({ id: bgItem, qty: bgQty, props: forMug });
+
+    var enc = encodeURIComponent;
+    var next = '/checkout';
+    for (var s = steps.length - 1; s >= 0; s--) {
+      var q = 'id=' + steps[s].id + '&quantity=' + steps[s].qty;
+      steps[s].props.forEach(function (kv) {
+        if (kv[1] !== '' && kv[1] != null) q += '&properties%5B' + enc(kv[0]) + '%5D=' + enc(String(kv[1]));
+      });
+      next = '/cart/add?' + q + '&return_to=' + enc(next);
     }
     rememberOrder(packet);
-    return { url: 'https://' + host(c) + '/cart/' + parts.join(',') + '?' + qs.join('&') };
+    return { url: 'https://' + host(c) + '/cart/clear?return_to=' + enc(next) };
+  }
+
+  /* ══ Photo upload before checkout ══
+     The shop has to receive the photo itself, not just its crop numbers.
+     With `photoUpload` set, the original file (full resolution, for the
+     print) and the cropped preview (as the buyer placed it) go to that
+     endpoint first, and their links ride on the order (handoffUrl).
+
+     Endpoint protocol, two JSON POSTs around one direct upload:
+       {action:'start', ref, kind, name, type, size} -> {path, uploadUrl}
+       PUT the file to uploadUrl
+       {action:'finish', path}                      -> {url}
+     Each photo is uploaded once; a retry after a failure starts again. */
+  var photoUploads = {};
+  var uploading = false;
+
+  function dataUriBlob(uri) {
+    var m = String(uri || '').match(/^data:([^;,]+)(;base64)?,(.*)$/);
+    if (!m) return null;
+    var raw = m[2] ? atob(m[3]) : decodeURIComponent(m[3]);
+    var buf = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) buf[i] = raw.charCodeAt(i);
+    return new Blob([buf], { type: m[1] });
+  }
+
+  function postJson(url, body) {
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || j.error) throw new Error(j.error || ('HTTP ' + r.status));
+        return j;
+      });
+    });
+  }
+
+  function uploadOne(endpoint, ref, kind, blob, name) {
+    var type = blob.type || 'image/jpeg';
+    return postJson(endpoint, { action: 'start', ref: ref, kind: kind, name: name, type: type, size: blob.size })
+      .then(function (s) {
+        return fetch(s.uploadUrl, { method: 'PUT', headers: { 'Content-Type': type }, body: blob })
+          .then(function (r) { if (!r.ok) throw new Error('upload HTTP ' + r.status); return s; });
+      })
+      .then(function (s) { return postJson(endpoint, { action: 'finish', path: s.path }); })
+      .then(function (f) { return f.url; });
+  }
+
+  function uploadOrderPhoto(endpoint) {
+    var p = ownPhoto;
+    var preview = p.cutout || p.dataUri;
+    var key = (p.name || '') + '|' + String(preview).length + '|' + String(preview).slice(-48);
+    if (photoUploads[key]) return Promise.resolve(photoUploads[key]);
+    var ref = orderId();
+    var file = p.original && p.original.file;
+    /* The endpoint takes common photo types up to 25 MB. Anything else (an
+       SVG, a huge scan) goes as the cropped copy only, rather than blocking
+       the order. */
+    if (file && (!/^image\/(jpeg|png|webp|heic|heif|gif)$/i.test(file.type || '') ||
+                 file.size > 25 * 1024 * 1024)) file = null;
+    var base = String(p.name || 'photo').replace(/\.[^.]+$/, '');
+    var previewBlob = dataUriBlob(preview);
+    var jobs = [
+      file ? uploadOne(endpoint, ref, 'original', file, file.name) : Promise.resolve(''),
+      previewBlob ? uploadOne(endpoint, ref, 'cropped', previewBlob,
+        base + (p.cutout ? '-cropped.png' : '-cropped.jpg')) : Promise.resolve('')
+    ];
+    return Promise.all(jobs).then(function (urls) {
+      var links = { photoFile: urls[0] || urls[1], photoPreview: urls[1] };
+      photoUploads[key] = links;
+      return links;
+    });
   }
 
   function goToShopify() {
@@ -5617,6 +6356,31 @@ always</textarea>
     var note = ($('cart-note') && $('cart-note').value.trim()) || '';
     lsSet(LS_NOTE, note);
 
+    /* Send the photo first, then build the link again with its file links. */
+    var endpoint = cfg().photoUpload;
+    var photoOrder = cart.some(function (l) { return l.kind !== 'quote' && l.kind !== 'hand'; });
+    if (!built.viaProduct && endpoint && photoOrder && ownPhoto) {
+      if (uploading) return;
+      uploading = true;
+      statusBox(box, 'info', 'Sending your photo to the shop…',
+        'A few seconds, a little longer on a phone. Nothing is charged yet.');
+      uploadOrderPhoto(endpoint).then(function (links) {
+        uploading = false;
+        var again = handoffUrl(links);
+        if (again.error) { goToShopify(); return; }
+        leaveFor(again);
+      }).catch(function () {
+        uploading = false;
+        statusBox(box, 'bad', 'Your photo did not upload.',
+          'Check your connection and press the button again. Nothing has been charged.');
+      });
+      return;
+    }
+    leaveFor(built);
+  }
+
+  function leaveFor(built) {
+    var box = $('checkout-status');
     if (built.viaProduct) {
       /* Shopify themes differ on whether they read ?quantity=, so say it out
          loud rather than let somebody pay for one mug when they wanted four. */
@@ -6187,6 +6951,8 @@ always</textarea>
       productHandle:  v.productHandle || '',
       freeShipOver:   v.freeShipOver !== '' ? Number(v.freeShipOver) : base.freeShipOver,
       secondSide:     v.secondSide !== '' ? Number(v.secondSide) : base.secondSide,
+      addOnVariants:  base.addOnVariants || { secondSide: '', background: '' },
+      photoUpload:    base.photoUpload || '',
       shipNote:       v.shipNote || base.shipNote,
       products: base.products.map(function (p) {
         return {
@@ -6829,6 +7595,188 @@ always</textarea>
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
+})();
+</script>
+
+<script>
+/* Block 3: presentation only. Shares nothing with blocks 1 and 2; it talks to
+   them through the DOM (a click on #cart-btn), never by calling their code.
+   Remove this block and the page still works, just without the phone action
+   bar and the reveal-on-scroll. */
+(function () {
+  // Body finish on the mug: keep #body-finish exactly where #mug-wrap is.
+  // Block 2 positions #mug-wrap from the measured mug photo; this follows it.
+  var mugWrap = document.getElementById('mug-wrap');
+  var bodyFinish = document.getElementById('body-finish');
+  if (mugWrap && bodyFinish) {
+    var syncFinish = function () {
+      ['x', 'y', 'width', 'height', 'viewBox'].forEach(function (a) {
+        var v = mugWrap.getAttribute(a);
+        if (v != null) bodyFinish.setAttribute(a, v);
+      });
+    };
+    syncFinish();
+    if ('MutationObserver' in window) {
+      new MutationObserver(syncFinish).observe(mugWrap, {
+        attributes: true, attributeFilter: ['x', 'y', 'width', 'height', 'viewBox']
+      });
+    }
+  }
+
+  // Print wrap: bend the flat print round the mug. For each point of the
+  // print box it works out where on the flat artwork that point really shows
+  // on a cylinder seen a little from above, and stores the offset in a
+  // displacement map (red = across, green = down, 128 = no move).
+  //   Across: the whole print still spans the box, but it is unrolled by
+  //   arcsin, so it reads full-size in the middle and foreshortened at the
+  //   sides.
+  //   Down: each column drops by the rim ellipse's depth, so the top and
+  //   bottom edges curve like the rim (lowest in the middle).
+  var wrapFilter = document.getElementById('printWrap');
+  var wrapMap = document.getElementById('print-wrap-map');
+  var wrapDisp = document.getElementById('print-wrap-disp');
+  var clipRect = document.getElementById('panel-clip-rect');
+  var TILT = 0.12;  // rim depth / radius, read off the mug photo's rim
+  var buildWrap = function () {
+    if (!wrapFilter || !wrapMap || !wrapDisp || !clipRect || !mugWrap) return;
+    var bx = +clipRect.getAttribute('x'), by = +clipRect.getAttribute('y');
+    var bw = +clipRect.getAttribute('width'), bh = +clipRect.getAttribute('height');
+    var mx = +mugWrap.getAttribute('x'), mw = +mugWrap.getAttribute('width');
+    if (!(bw > 0 && bh > 0 && mw > 0)) return;
+    var cx = mx + mw / 2, R = mw / 2;
+    var clampU = function (u) { return Math.max(-0.985, Math.min(0.985, u)); };
+    var asinL = Math.asin(clampU((bx - cx) / R)), asinR = Math.asin(clampU((bx + bw - cx) / R));
+    var cosEdge = Math.min(Math.cos(asinL), Math.cos(asinR));
+    var ry = TILT * R, drop = ry * (1 - cosEdge);
+    // One map pixel per screen pixel (at least), or the stretched map steps
+    // and hard edges in the print come out jagged.
+    var svgEl = clipRect.ownerSVGElement, ctm = svgEl && svgEl.getScreenCTM();
+    var px = (ctm ? Math.abs(ctm.a) : 3) * (window.devicePixelRatio || 1);
+    var NW = Math.max(128, Math.min(1024, Math.ceil(bw * px)));
+    var NH = Math.max(128, Math.min(1024, Math.ceil(bh * px)));
+    var dx = [], dy = [], maxD = 0, i, j;
+    for (i = 0; i < NW; i++) {
+      var x = bx + (i + 0.5) / NW * bw;
+      var th = Math.asin(clampU((x - cx) / R));
+      // unrolled position, rescaled so the box edges stay the print edges
+      var srcX = bx + (th - asinL) / (asinR - asinL) * bw;
+      var off = ry * (Math.cos(th) - cosEdge);         // 0 at the edges
+      dx[i] = srcX - x;
+      dy[i] = off;
+      maxD = Math.max(maxD, Math.abs(dx[i]));
+    }
+    var scale = Math.max(2, (maxD + drop + ry) * 2.2);
+    var cv = document.createElement('canvas');
+    cv.width = NW; cv.height = NH;
+    var ctx = cv.getContext('2d'), img = ctx.createImageData(NW, NH), d = img.data;
+    for (j = 0; j < NH; j++) {
+      var y = by + (j + 0.5) / NH * bh;
+      for (i = 0; i < NW; i++) {
+        // squash each column into bh - drop, starting `off` lower
+        var srcY = by + (y - by - dy[i]) * bh / (bh - drop);
+        var k = (j * NW + i) * 4;
+        d[k]     = Math.max(0, Math.min(255, Math.round(128 + dx[i] / scale * 255)));
+        d[k + 1] = Math.max(0, Math.min(255, Math.round(128 + (srcY - y) / scale * 255)));
+        d[k + 2] = 128; d[k + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    var pad = 2;
+    [wrapFilter, wrapMap].forEach(function (el) {
+      el.setAttribute('x', bx - pad); el.setAttribute('y', by - pad);
+      el.setAttribute('width', bw + pad * 2); el.setAttribute('height', bh + pad * 2);
+    });
+    // The map covers the box itself; the padding samples as "no move".
+    wrapMap.setAttribute('x', bx); wrapMap.setAttribute('y', by);
+    wrapMap.setAttribute('width', bw); wrapMap.setAttribute('height', bh);
+    wrapMap.setAttribute('href', cv.toDataURL('image/png'));
+    wrapDisp.setAttribute('scale', scale.toFixed(3));
+  };
+  buildWrap();
+  window.addEventListener('load', buildWrap);
+  if (clipRect && 'MutationObserver' in window) {
+    var wrapTimer = 0;
+    var rebuild = function () { clearTimeout(wrapTimer); wrapTimer = setTimeout(buildWrap, 40); };
+    new MutationObserver(rebuild).observe(clipRect, { attributes: true });
+    window.addEventListener('resize', function () { clearTimeout(wrapTimer); wrapTimer = setTimeout(buildWrap, 200); });
+    if (mugWrap) new MutationObserver(rebuild).observe(mugWrap, { attributes: true, attributeFilter: ['x', 'width'] });
+  }
+
+  // Style chips get a small picture of what they show. The photo is read
+  // from the scene's own <image>, so changing an example photo in the admin
+  // panel (or in the markup) changes the thumbnail with it.
+  // Block 2 mounts those images after this script has run, so apply now, on
+  // load, and whenever the scenes change.
+  var applyThumbs = function () {
+    ['family', 'art', 'pet'].forEach(function (k) {
+      var chip = document.getElementById('chip-' + k);
+      var img = document.querySelector('.hero .memory[data-key="' + k + '"] image');
+      var src = img && (img.getAttribute('href') ||
+        img.getAttributeNS('http://www.w3.org/1999/xlink', 'href'));
+      if (!src) return;
+      if (chip) {
+        chip.style.setProperty('--thumb', 'url("' + src.replace(/"/g, '%22') + '")');
+        chip.classList.add('has-thumb');
+      }
+      // The Ideas gallery shows the same picture, bigger.
+      document.querySelectorAll('.ideas img[data-scene="' + k + '"]').forEach(function (im) {
+        if (im.getAttribute('src') !== src) im.setAttribute('src', src);
+      });
+    });
+  };
+  // Ideas gallery: a card switches the designer to its style, then the link
+  // itself jumps to #order. The chip's own handler (block 1) does the work.
+  document.querySelectorAll('.ideas [data-try]').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var chip = document.getElementById('chip-' + card.getAttribute('data-try'));
+      if (chip && chip.getAttribute('aria-pressed') !== 'true') chip.click();
+    });
+  });
+  applyThumbs();
+  window.addEventListener('load', applyThumbs);
+  var heroSvg = document.querySelector('.hero .mug-svg');
+  if (heroSvg && 'MutationObserver' in window) {
+    var thumbTimer = 0;
+    new MutationObserver(function () {
+      clearTimeout(thumbTimer);
+      thumbTimer = setTimeout(applyThumbs, 60);
+    }).observe(heroSvg, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] });
+  }
+
+  if (!('IntersectionObserver' in window)) return;
+
+  // Phone action bar: visible while the order card is off screen.
+  var bar = document.getElementById('dock-bar');
+  var order = document.getElementById('order');
+  var cart = document.getElementById('cart-btn');
+  var dockCart = document.getElementById('dock-cart');
+  if (bar && order) {
+    bar.hidden = false;
+    if (dockCart && cart) dockCart.addEventListener('click', function () { cart.click(); });
+    new IntersectionObserver(function (es) {
+      var off = !es[0].isIntersecting;
+      bar.classList.toggle('is-on', off);
+      document.body.classList.toggle('has-dock', off);
+    }, { rootMargin: '0px 0px -30% 0px' }).observe(order);
+  }
+
+  // Reveal on scroll. Content is only hidden once this script has run.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = document.querySelectorAll('.ticker-row, .section-head, .step, .idea, .closer-grid, .foot-row');
+  if (!items.length) return;
+  document.documentElement.classList.add('can-reveal');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  items.forEach(function (el, i) {
+    el.classList.add('reveal');
+    if (el.classList.contains('step') || el.classList.contains('idea')) {
+      el.style.setProperty('--reveal-delay', (i % 3) * 90 + 'ms');
+    }
+    io.observe(el);
+  });
 })();
 </script>
 </body></html>

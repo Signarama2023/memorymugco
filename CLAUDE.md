@@ -102,6 +102,40 @@ finger on the mug could not scroll the page.
 - The config region is rewritten wholesale by the admin download. Anything that must
   survive a rebuild has to be emitted by `configSource()` as well as read by `cfg()`.
 
+## Redesign layer and block 3 (Dec 2026)
+
+The visual redesign is one CSS block at the end of the first `<style>`, headed
+"Redesign layer (Dec 2026)". It only overrides earlier rules. There is also a
+third `<script>` before `</body>`. It is presentation only: the phone action bar,
+reveal on scroll, the chip thumbnails, and keeping `#body-finish` on top of
+`#mug-wrap`. It shares no scope with blocks 1 and 2, and it reaches them only
+through the DOM (for example by calling `#cart-btn.click()`).
+
+**Print finish on the mug.** Three single elements sit after `#photo-over`.
+They show only when `.mug-svg.has-photo` is set:
+
+- `.print-tone`: a `<use>` of `#mug-photo` (blurred, at half contrast) that
+  multiplies over the print. A white panel then becomes the ceramic around it,
+  so there is no seam, and a photo picks up the glaze's shading.
+- `.print-halo`: a `<use>` of `#panel-clip-rect` with a feather filter and
+  `lighten`. It softens dark photo edges and leaves the glaze untouched.
+- `#body-finish`: the cylinder shading and a strip of glaze across the whole
+  body. It is clipped by a `<use>` of `#wrap-clip-shape`.
+
+- `.print-base`: a white `<use>` of `#panel-clip-rect` under `#mug-wrap`. It
+  makes the blank parts of a print multiply out to exactly the ceramic.
+- `#printWrap` (CSS `filter` on `.panel-art` and `#photo-over`): bends the
+  print round the cylinder. Block 3 (`buildWrap`) draws its displacement map
+  from the live print box and mug body, at screen resolution, and redraws it on
+  resize. Across, the print is unrolled by arcsin. Down, each column drops by
+  the rim-ellipse depth (`TILT`). Drag and zoom still work in flat
+  coordinates; only the picture bends.
+
+Keep the first two as single elements carrying their own `clip-path`. Inside a
+clipped `<g>`, `mix-blend-mode` is isolated, and the tone then paints over the
+print instead of blending with it. `--ceramic-low` and the gradient stops were
+tuned against the current mug photo. If you swap the photo, look at them again.
+
 ## Checks
 
 ```

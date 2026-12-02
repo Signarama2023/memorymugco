@@ -171,6 +171,72 @@ section{scroll-margin-top:92px}
   display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;
   font-size:.9375rem;color:var(--ink-3);
 }
+
+/* ══ Redesign layer (Dec 2026), matches index.html ══════════
+   Visual polish only. Delete this block to roll back. */
+:root{
+  --red-soft-2:#F0D2C8;
+  --r-pill:999px;
+  --lift:0 1px 2px rgba(22,19,17,.05),0 12px 32px -14px rgba(22,19,17,.20);
+  --lift-2:0 2px 4px rgba(22,19,17,.06),0 26px 56px -22px rgba(22,19,17,.30);
+}
+.promo{background:var(--ink);background-image:none}
+.promo p{letter-spacing:.04em;font-weight:500}
+.site-header{box-shadow:0 1px 0 var(--rule),0 10px 30px -24px rgba(22,19,17,.45);border-bottom:0}
+.btn{border-radius:var(--r-pill);transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+.btn--fill{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 22px -14px rgba(193,47,26,.95);
+}
+.btn--fill:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 26px -14px rgba(122,30,18,.9)}
+.btn--line{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.btn--line:hover{background:var(--ink);color:#FFFFFF}
+
+.page-hero{padding-block:clamp(40px,6vw,80px) 0}
+.page-hero h1{font-size:clamp(2.4rem,5.2vw,4rem);line-height:.98;letter-spacing:-.035em;max-width:15ch}
+.page-hero .lede{font-size:clamp(1.04rem,1.35vw,1.16rem)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+.section-head{gap:16px}
+.section-head .eyebrow{margin-bottom:0}
+.step{padding:28px 26px 30px;gap:12px;box-shadow:var(--lift);border:1px solid var(--rule);transition:transform .2s ease,box-shadow .2s ease}
+.step:hover{transform:translateY(-4px);box-shadow:var(--lift-2)}
+.step-n{width:48px;height:48px;font-size:1.45rem;box-shadow:0 0 0 6px var(--red-soft)}
+.step h3{font-size:1.45rem}
+.step p{line-height:1.62}
+
+.pull{border-radius:0 var(--r-md) var(--r-md) 0;box-shadow:var(--lift)}
+.spec{border:1px solid var(--rule);box-shadow:var(--lift-2)}
+.spec dt,.spec dd{border-top-width:1px}
+
+.faq details{border:1px solid var(--rule);box-shadow:0 1px 2px rgba(22,19,17,.04);transition:box-shadow .2s ease,border-color .2s ease}
+.faq details:hover{box-shadow:var(--lift)}
+.faq details[open]{border-color:var(--red-soft-2);box-shadow:var(--lift)}
+.faq-a{line-height:1.62}
+
+.site-footer{background:var(--surface-2);border-top:0}
+.foot-base{border-top:1px solid var(--rule-2)}
+
+@media (max-width:420px){
+  .promo p{font-size:.75rem;letter-spacing:.01em;padding-inline:8px}
+  .header-row{gap:6px}
+  .brand{gap:7px}
+  .brand-mark{width:24px;height:24px}
+  .brand-name{font-size:1rem}
+  .header-row .btn--sm{padding:9px 13px;font-size:.875rem}
+}
+@media (max-width:360px){
+  .promo p{font-size:.6875rem}
+  .brand-name{font-size:.94rem}
+}
+@media (max-width:720px){
+  .page-hero h1{font-size:clamp(2.1rem,9vw,2.7rem)}
+  .step{padding:22px 20px 24px}
+  .hero-actions .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .step,.step:hover,.btn--fill:hover{transition:none;transform:none}
+}
 </style>
 </head>
 <body>
@@ -201,6 +267,10 @@ section{scroll-margin-top:92px}
   <p class="eyebrow">How it works</p>
   <h1>From a photo on your phone to a mug on the counter.</h1>
   <p class="lede" style="margin-top:16px">You design it on this site. We send a picture of the mug before anything is printed. The picture is dyed into the ceramic. It is not a sticker.</p>
+  <div class="hero-actions">
+    <a class="btn btn--fill" href="index.html#order">Design your mug</a>
+    <a class="btn btn--line" href="#questions">Read the questions</a>
+  </div>
 </section>
 
 <section class="band" id="steps">
