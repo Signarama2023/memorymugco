@@ -161,6 +161,52 @@ The page never charges anybody. It builds an order and hands it over.
 Until a store is connected the page says so plainly and still lets people build an
 order, so it is safe to put live early.
 
+### What Shopify receives
+
+Everything about the design rides as **line-item properties on the mug**: design,
+side, words, font, background, the photo links, crop, placement, the order note,
+the gift details and the order ref. Shopify shows them under the mug in the order,
+on the packing slip and in the emails. A `/cart/ID:qty` permalink cannot carry
+properties, so checkout is a chain of plain GET requests that the online store
+answers by itself:
+
+    /cart/clear -> /cart/add?id=MUG&properties[..] -> /cart/add?id=ADD-ON&properties[For] -> /checkout
+
+Each step's `return_to` is the next step. The clear at the start stops a buyer who
+comes back and retries from paying twice. A typical link is about 2.5 KB.
+
+### Charging the extras
+
+The page adds $5 for a second side and $8 for a background. Shopify only charges
+for what is in the cart, so the extras are two add-on items on the same store.
+Their variant IDs go in `SITE_CONFIG.addOnVariants` (`secondSide`, `background`)
+in `index.html`, which is not in the admin panel. The cart link then adds one
+add-on item per mug that has the extra. Price the second-side item at the same
+amount as `secondSide`. Leave the IDs blank and the extras ride along only as
+notes, for the shop to collect by hand.
+
+### Photo upload (Supabase)
+
+With `SITE_CONFIG.photoUpload` set, the buyer's photo is uploaded when they press
+**Continue to payment**. Two files go up: the untouched original (the print file)
+and the crop exactly as they placed it. Their links ride on the mug in the Shopify
+order as the `Photo file` and `Photo as cropped` properties. If the upload fails, checkout stops and says
+so. Nothing is charged at that point.
+
+- Endpoint: the `order-photo` Edge Function in `server/supabase/functions/`. It is
+  deployed with JWT verification off.
+- Storage: a **private** bucket, `order-photos`
+  (`server/supabase/migrations/0001_order_photos_bucket.sql`). Files are limited
+  to 25 MB and to JPEG, PNG, WebP, HEIC, HEIF and GIF. With no storage policies,
+  the public key can neither read nor list it.
+- Links: signed, valid for 365 days. Download the files when the order comes in.
+  Do not rely on the link later than that.
+- Allowed sites: `ALLOWED_ORIGINS` in the function. It currently also allows
+  `http://localhost:8000` for the local preview. Remove that once the site is live.
+- Free Supabase projects pause after about a week with no activity. While paused,
+  uploads fail and checkout stops. Either keep the project on a paid plan, or
+  make sure something calls it every few days.
+
 ### How the customer's photo reaches the shop
 
 Two options, set in the admin panel under **Customer artwork**.
