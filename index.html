@@ -611,27 +611,23 @@ section{scroll-margin-top:92px}
 @media (max-width:720px) and (max-height:720px){
   .mug-frame{max-height:180px}
 }
-/* Phone: the design controls sit under the mug. Pin the mug below the header
-   so a background, a size change, or a nudge is visible as it happens.
-   --head-h is the sticky header's height, measured in the first script. */
+/* Phone: the design controls sit under the mug. The mug scrolls with the
+   page. It used to be pinned under the header, but on a real phone that held
+   the top of the screen while the buyer scrolled. --head-h is the sticky
+   header's height, measured in the first script. */
 @media (max-width:920px){
   .mug-dock{
     display:flex;flex-direction:column;justify-content:flex-end;align-items:center;
-    position:sticky;top:var(--head-h,96px);z-index:40;
+    position:relative;
     align-self:stretch;width:100%;
     background-color:transparent;
   }
   .ask-preview{max-width:34ch;padding:2px 16px 8px}
-  .mug-dock.is-stuck{
-    background-color:var(--ground);
-    box-shadow:0 16px 22px -20px rgba(22,19,17,.7);
-  }
   .bg-drop,.bg-drop-btn,.bg-drop-opt,.face-stage,.face-fields input,.face-ask textarea,.ask-confirm,#face-curve,.font-pick,.shape-pick,.proof-tools,.proof-nudge button,
   #pattern-size,#face-size,#photo-zoom,#photo-margin,#hand-text,#quote-text,#face-name-size,#face-line-size,.hand-size input,.quote-pick,#crop-zoom,.side-pick,.gift-box input,.gift-box textarea{
-    scroll-margin-top:calc(var(--head-h, 96px) + 220px);
+    scroll-margin-top:calc(var(--head-h, 96px) + 16px);
     scroll-margin-bottom:12px;
   }
-  .face-ask textarea{scroll-margin-top:calc(var(--head-h, 96px) + 320px)}
 }
 @media (max-width:920px) and (min-width:721px){
   .mug-dock .mug-frame{width:auto;max-height:220px;margin-inline:auto}
@@ -1416,7 +1412,7 @@ dialog:focus,dialog:focus-visible{outline:none}
   .brand-name{font-size:.94rem}
   .header-row .btn--sm{padding:9px 12px}
 }
-/* Tablets: the pinned mug can be a little larger */
+/* Tablets: the mug can be a little larger */
 @media (max-width:920px) and (min-width:721px){
   .mug-dock .mug-frame{max-height:280px}
 }
@@ -1439,7 +1435,7 @@ dialog:focus,dialog:focus-visible{outline:none}
   body.has-dock .site-footer{padding-bottom:110px}
 }
 
-/* Phones: a stronger headline, compact trust row, a softer pinned mug */
+/* Phones: a stronger headline, compact trust row */
 @media (max-width:720px){
   .hero{padding-top:14px}
   .hero h1{font-size:clamp(2rem,8.6vw,2.5rem);line-height:1}
@@ -1452,9 +1448,6 @@ dialog:focus,dialog:focus-visible{outline:none}
   #how .section-head h2{font-size:clamp(2rem,9vw,2.6rem)}
   .step{padding:22px 20px 24px}
   .closer-grid{border-radius:22px}
-}
-@media (max-width:920px){
-  .mug-dock.is-stuck{border-radius:0 0 26px 26px;box-shadow:0 18px 26px -22px rgba(22,19,17,.75)}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -2775,23 +2768,20 @@ always</textarea>
   window.addEventListener('scroll', markNav, { passive: true });
   markNav();
 
-  /* Keeps the pinned mug clear of the sticky header on a phone. */
-  var dock = document.querySelector('.mug-dock');
+  /* Measures the sticky header on a phone, so a focused control scrolls in
+     below it rather than under it (scroll-margin-top reads --head-h). */
   var header = document.querySelector('.site-header');
   var phoneQ = window.matchMedia('(max-width: 920px)');
   function placeDock() {
-    if (!dock || !header) return;
+    if (!header) return;
     if (!phoneQ.matches) {
       document.documentElement.style.removeProperty('--head-h');
-      dock.classList.remove('is-stuck');
       return;
     }
     var safe = parseFloat(window.getComputedStyle(header).top) || 0;
     var h = Math.ceil(header.offsetHeight + safe);
     document.documentElement.style.setProperty('--head-h', h + 'px');
-    dock.classList.toggle('is-stuck', dock.getBoundingClientRect().top <= h + 1);
   }
-  window.addEventListener('scroll', placeDock, { passive: true });
   window.addEventListener('resize', placeDock);
   if (phoneQ.addEventListener) phoneQ.addEventListener('change', placeDock);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeDock);
@@ -7602,7 +7592,7 @@ always</textarea>
 /* Block 3: presentation only. Shares nothing with blocks 1 and 2; it talks to
    them through the DOM (a click on #cart-btn), never by calling their code.
    Remove this block and the page still works, just without the phone action
-   bar and the reveal-on-scroll. */
+   bar, the scroll back to the mug, and the reveal-on-scroll. */
 (function () {
   // Body finish on the mug: keep #body-finish exactly where #mug-wrap is.
   // Block 2 positions #mug-wrap from the measured mug photo; this follows it.
@@ -7758,6 +7748,39 @@ always</textarea>
       bar.classList.toggle('is-on', off);
       document.body.classList.toggle('has-dock', off);
     }, { rootMargin: '0px 0px -30% 0px' }).observe(order);
+  }
+
+  // Phone: the mug scrolls with the page, so the design controls under it
+  // can leave it off screen. When the buyer picks an option, bring the mug
+  // back into view so they see what it did. Only for a real tap (block 2
+  // also calls chip.click() itself), only when the mug is not already in
+  // full view, and never for typing or the quantity and checkout fields.
+  var orderSec = document.getElementById('order');
+  var mugFrame = document.querySelector('.mug-dock .mug-frame');
+  var phoneQ = window.matchMedia('(max-width: 920px)');
+  var calmQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var PICKS = '.chip, .side-pick, .shape-pick, .font-pick, .quote-pick, .bg-drop-opt';
+  if (orderSec && mugFrame) {
+    var showMug = function () {
+      if (!phoneQ.matches) return;
+      // Wait a frame so blocks 1 and 2 have repainted the mug first.
+      requestAnimationFrame(function () {
+        var head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 0;
+        var r = mugFrame.getBoundingClientRect();
+        if (r.top >= head && r.bottom <= window.innerHeight) return;
+        window.scrollTo({
+          top: Math.max(0, window.pageYOffset + r.top - head - 8),
+          behavior: calmQ.matches ? 'auto' : 'smooth'
+        });
+      });
+    };
+    orderSec.addEventListener('click', function (e) {
+      if (e.isTrusted && e.target.closest && e.target.closest(PICKS)) showMug();
+    });
+    // A slider reports 'change' once, when the finger lets go.
+    orderSec.addEventListener('change', function (e) {
+      if (e.isTrusted && e.target.type === 'range') showMug();
+    });
   }
 
   // Reveal on scroll. Content is only hidden once this script has run.
